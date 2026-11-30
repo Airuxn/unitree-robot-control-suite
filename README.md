@@ -2,13 +2,13 @@
 
 GTK3 control UI for **Unitree G1** and **GO2W** robots — camera streaming, Inspire Hand serial control, SLAM/navigation (Hesai XT16), and Unitree SDK2 integration.
 
-**Status:** stable · **Project age:** started 2025-10-24 (~10 months) · **Requires:** Ubuntu 20.04/22.04, physical G1 or GO2W, SDK paths below · [MIT](LICENSE)
+**Status:** stable · **Project age:** started 2025-10-24 (~10 months) · **Requires:** Ubuntu 20.04/22.04, physical G1 or GO2W, SDK paths below · [PolyForm Noncommercial](LICENSE)
 
 > **Origin:** Built when the G1 was new — among the first units in Belgium, before community docs or vendor support existed. One desktop app to wire SDK2, ROS2, SLAM, sim, and peripherals together.
 
 [![CI](https://github.com/Airuxn/unitree-robot-control-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/Airuxn/unitree-robot-control-suite/actions/workflows/ci.yml)
 [![codecov](https://codecov.io/gh/Airuxn/unitree-robot-control-suite/branch/main/graph/badge.svg)](https://codecov.io/gh/Airuxn/unitree-robot-control-suite)
-[![License](https://img.shields.io/github/license/Airuxn/unitree-robot-control-suite)](LICENSE)
+[![License: PolyForm Noncommercial](https://img.shields.io/badge/license-PolyForm%20Noncommercial-blue)](LICENSE)
 
 **Quality:** CI (compile, ShellCheck, submodules) · CodeQL · Dependabot · Vercel `ignoreCommand` waits for CI + CodeQL if hosted on Vercel
 
@@ -153,7 +153,7 @@ Lessons learned along the way:
 
 ## 📄 License
 
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
+This project is licensed under the [PolyForm Noncommercial License 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) — see the [LICENSE](LICENSE) file for details. You may use, study and modify it for personal, educational and research purposes; commercial use is not permitted.
 
 ---
 

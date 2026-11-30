@@ -37,4 +37,4 @@ Document CycloneDDS path in INSTALL.md
 
 ## License
 
-By contributing, you agree your contributions are licensed under the [MIT License](LICENSE).
+By contributing, you agree your contributions are licensed under the [PolyForm Noncommercial License 1.0.0](LICENSE).
