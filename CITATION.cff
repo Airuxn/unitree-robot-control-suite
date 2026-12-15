@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+title: "unitree-robot-control-suite"
+message: "If you use this software, please cite it as below."
+type: software
+authors:
+  - given-names: Michaël
+    family-names: Vander Haegen
+repository-code: "https://github.com/Airuxn/unitree-robot-control-suite"
+url: "https://github.com/Airuxn/unitree-robot-control-suite"
+license: Apache-2.0
+version: "1.0.0"
+keywords:
+  - unitree
+  - robotics
+  - ros2
+  - gtk3
