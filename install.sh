@@ -233,7 +233,7 @@ if [ -d "$WORKSPACE_DIR/cyclonedds_ws" ]; then
 else
     print_info "Installing CycloneDDS to ~/unitree_ros2/cyclonedds_ws..."
     cd "$WORKSPACE_DIR"
-    git clone https://github.com/eclipse-cyclonedx/cyclonedx.git cyclonedds_ws
+    git clone https://github.com/eclipse-cyclonedds/cyclonedds.git cyclonedds_ws
     cd cyclonedds_ws
     colcon build
     print_status "✓ CycloneDDS installed to ~/unitree_ros2/cyclonedds_ws"
@@ -322,16 +322,16 @@ fi
 
 cd "$WORKSPACE_DIR"
 
-if [ -d "$WORKSPACE_DIR/cyclonedx_ws" ]; then
+if [ -d "$WORKSPACE_DIR/cyclonedds_ws" ]; then
     print_warning "CycloneDDS already exists, skipping..."
 else
     print_info "Cloning CycloneDDS..."
-    git clone https://github.com/eclipse-cyclonedx/cyclonedx.git cyclonedx_ws
-    cd cyclonedx_ws
-    
+    git clone https://github.com/eclipse-cyclonedds/cyclonedds.git cyclonedds_ws
+    cd cyclonedds_ws
+
     print_info "Building CycloneDDS..."
     colcon build
-    
+
     print_status "CycloneDDS installed successfully"
 fi
 
@@ -470,7 +470,7 @@ else
 fi
 
 # Check CycloneDDS
-if [ -d "$WORKSPACE_DIR/cyclonedx_ws" ]; then
+if [ -d "$WORKSPACE_DIR/cyclonedds_ws" ]; then
     print_status "CycloneDDS workspace exists"
 else
     print_error "CycloneDDS workspace not found"
@@ -494,7 +494,7 @@ echo "📁 Important Directories:"
 echo "• Workspace: $WORKSPACE_DIR"
 echo "• SDK2 C++: $WORKSPACE_DIR/unitree_sdk2"
 echo "• SDK2 Python: $WORKSPACE_DIR/unitree_sdk2_python"
-echo "• CycloneDDS: $WORKSPACE_DIR/cyclonedx_ws"
+echo "• CycloneDDS: $WORKSPACE_DIR/cyclonedds_ws"
 echo "• Environment: $ENV_SETUP_FILE"
 echo ""
 echo "🚀 Next Steps:"

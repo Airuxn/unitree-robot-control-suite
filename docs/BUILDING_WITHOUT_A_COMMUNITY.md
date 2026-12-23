@@ -1,5 +1,7 @@
 # Building a Unitree G1 control suite when nothing existed yet
 
+[← Documentation](README.md)
+
 When the **Unitree G1** shipped, early adopters did not get a turnkey desktop app, a Belgian user group, or Stack Overflow threads. This repo is the control suite **Michael VH built from scratch** for lab use: one GTK3 entry point for **G1** and **GO2W-U5**, network bring-up, SDK2/ROS2 terminals, MuJoCo simulation, SLAM workflows, camera streaming, and Inspire Hand control — integrated before Unitree’s ecosystem had caught up.
 
 > **Context:** Among the first G1 units in Belgium. No community, no vendor hand-holding — reverse-engineering from SDK fragments, trial and error on real hardware, and encoding what worked into repeatable menus and install scripts.
@@ -152,21 +154,19 @@ Regenerate: `python3 scripts/generate_doc_screenshots.py` (or `scripts/capture_s
 
 ### Main entry — G1, GO2W, Inspire Hand
 
-![Main menu](../images/main-menu.png)
+![Main menu](images/main-menu.png)
 
 ### G1 launcher — network check, SDK, SLAM, MuJoCo
 
-![G1 menu](../images/g1-menu.png)
+![G1 menu](images/g1-menu.png)
 
 ### GO2W launcher — Ethernet/WiFi config and XT16 SLAM entry
 
-![GO2W menu](../images/go2w-menu.png)
+![GO2W menu](images/go2w-menu.png)
 
 ### G1 SLAM & navigation workflow
 
-![G1 SLAM menu](../images/g1-slam-menu.png)
-
-> **Add your own lab photos:** robot beside the laptop, RViz mapping, or hardware in the loop — drop them in `docs/images/` and link from your README for maximum credibility.
+![G1 SLAM menu](images/g1-slam-menu.png)
 
 ---
 
@@ -174,7 +174,7 @@ Regenerate: `python3 scripts/generate_doc_screenshots.py` (or `scripts/capture_s
 
 | File | Role |
 |------|------|
-| `unitree_robot_control_suite.py` | Main GTK3 application (~3200 lines) |
+| `unitree_robot_control_suite.py` | Main GTK3 application (3247 lines) |
 | `go2w_camera_viewer.py` | SDK2 camera stream viewer |
 | `install.sh` | Full lab stack installer |
 | `scripts/verify_installation.sh` | Path / dependency verification |

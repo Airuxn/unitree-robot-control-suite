@@ -4,7 +4,7 @@ Thanks for your interest in this project.
 
 ## Before you start
 
-- Read [README.md](README.md) and [docs/INSTALL.md](docs/INSTALL.md).
+- Read [README.md](README.md) and the [documentation index](docs/README.md).
 - Hardware testing requires a **Unitree G1 or GO2W** — note robot model in PRs when relevant.
 - Search [existing issues](https://github.com/Airuxn/unitree-robot-control-suite/issues) first.
 - Security: [SECURITY.md](SECURITY.md) — no public exploit reports.

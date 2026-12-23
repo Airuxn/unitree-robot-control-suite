@@ -1,5 +1,7 @@
 # Installation guide
 
+[← Documentation](README.md)
+
 Manual installation for **Unitree Robot Control Suite**. Prefer `./install.sh` when possible — it targets the hardcoded paths the GUI expects.
 
 ## System requirements
@@ -114,7 +116,7 @@ cd ~/unitree_mujoco/simulate_python && pip3 install -e .
 
 ```bash
 mkdir -p ~/unitree_ros2 && cd ~/unitree_ros2
-git clone https://github.com/eclipse-cyclonedx/cyclonedx.git cyclonedds_ws
+git clone https://github.com/eclipse-cyclonedds/cyclonedds.git cyclonedds_ws
 cd cyclonedds_ws && colcon build
 ```
 
@@ -149,7 +151,7 @@ Add to `~/.bashrc`:
 
 ```bash
 source /opt/ros/humble/setup.bash
-source ~/unitree_ros2/cyclonedx_ws/install/setup.bash
+source ~/unitree_ros2/cyclonedds_ws/install/setup.bash
 source ~/unitree_ros2/setup.sh
 export UNITREE_SDK2_PATH=~/unitree_sdk2
 export UNITREE_SDK2_PYTHON_PATH=~/unitree_sdk2_python
@@ -166,7 +168,8 @@ export DDS_PARTICIPANT_INDEX=0
 |---------|---------|
 | Ethernet interface | `enp3s0` |
 | WiFi interface | `wlan0` |
-| Robot IP | `192.168.123.164` |
+| G1 robot IP | `192.168.123.164` |
+| GO2W-U5 Ethernet IP | `192.168.123.18` |
 | SSH user / password | `unitree` / `unitree` |
 
 Change these for your lab network.
@@ -188,7 +191,7 @@ Change these for your lab network.
 | Symptom | Fix |
 |---------|-----|
 | `No module named 'unitree_sdk2py'` | Reinstall SDK2 Python at `~/unitree_sdk2_python/` |
-| Camera connection failed | `ping 192.168.123.164`, check `enp3s0` |
+| Camera connection failed | `ping` the robot IP (`192.168.123.164` G1, `192.168.123.18` GO2W Ethernet), check `enp3s0` |
 | Inspire Hand not found | USB cable, `lsusb \| grep CH340`, dialout group |
 | ROS2 not found | `source /opt/ros/humble/setup.bash` |
 

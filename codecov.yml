@@ -24,7 +24,7 @@
 #    - The GTK3 UI is smoke-tested and documented with screenshot tooling
 #      (scripts/capture_screenshots.py, scripts/generate_doc_screenshots.py).
 #
-# See README.md "Testing strategy" for the full picture.
+# See docs/development.md for the full picture.
 
 coverage:
   status:

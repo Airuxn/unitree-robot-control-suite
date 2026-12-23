@@ -1,181 +1,183 @@
-# Unitree Robot Control Suite
+<div align="center">
 
-GTK3 control UI for **Unitree G1** and **GO2W** robots — camera streaming, Inspire Hand serial control, SLAM/navigation (Hesai XT16), and Unitree SDK2 integration.
-
-**Status:** stable · **Project age:** started 2025-10-24 (~10 months) · **Requires:** Ubuntu 20.04/22.04, physical G1 or GO2W, SDK paths below · [Apache-2.0](LICENSE)
-
-> **Origin:** Built when the G1 was new — among the first units in Belgium, before community docs or vendor support existed. One desktop app to wire SDK2, ROS2, SLAM, sim, and peripherals together.
+<h1 align="center">
+unitree-robot-control-suite<br>
 
 [![CI](https://github.com/Airuxn/unitree-robot-control-suite/actions/workflows/ci.yml/badge.svg)](https://github.com/Airuxn/unitree-robot-control-suite/actions/workflows/ci.yml)
-[![codecov](https://codecov.io/gh/Airuxn/unitree-robot-control-suite/branch/main/graph/badge.svg)](https://codecov.io/gh/Airuxn/unitree-robot-control-suite)
+[![codecov](https://codecov.io/gh/Airuxn/unitree-robot-control-suite/graph/badge.svg)](https://codecov.io/gh/Airuxn/unitree-robot-control-suite)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-**Quality:** CI (compile, ShellCheck, submodules) · CodeQL · Dependabot · Vercel `ignoreCommand` waits for CI + CodeQL if hosted on Vercel
+</h1>
 
-**Deep dive:** [Building a control suite when nothing existed yet](docs/BUILDING_WITHOUT_A_COMMUNITY.md) — early G1 context, network layer, G1 vs GO2W architecture, SLAM workflows.
+### Desktop control for Unitree G1 and GO2W — SDK2, ROS 2, SLAM, camera, Inspire Hand
 
-![Main menu](docs/images/main-menu.png)
+<table>
+  <tr>
+    <td align="center">
+      <a href="docs/images/ui_walkthrough.mp4">
+        <img src="docs/images/ui_walkthrough.webp" width="70%" alt="GTK walkthrough: main menu, G1 launcher, G1 SLAM, and GO2W-U5 launcher">
+      </a>
+      <br />
+      <sub><b>Desktop walkthrough</b> — main menu, G1 launcher, G1 SLAM, and GO2W-U5 launcher. Recorded from the real GTK app; robots were not on the network.</sub>
+    </td>
+  </tr>
+</table>
+
+**[Install](#quick-start)** · **[Documentation](#documentation)** · **[Requirements](#requirements)** · **[License](#license)**
+
+One GTK3 app for lab work on a **Unitree G1** or **GO2W-U5**: network bring-up, SDK2 and
+ROS 2 terminals, MuJoCo simulation, camera streaming, Hesai XT16 SLAM, and Inspire Hand
+serial control. Official Unitree SDKs stay at fixed paths under the home directory.
+
+<sub>By <a href="https://github.com/Airuxn">Airuxn</a> · GTK3 · Ubuntu 20.04 / 22.04</sub>
+
+| Highlight | Detail |
+| --- | --- |
+| Robots | Unitree **G1** (`192.168.123.164`) and **GO2W-U5** (`192.168.123.18`) |
+| UI | GTK3 launcher; SDK, ROS 2, and SLAM commands run from menus |
+| Hands | Inspire Hand over CH340 USB (`inspire_hand` submodule) |
+| SLAM | G1 lidar configs and GO2W Hesai XT16 mapping / relocation |
+| Host | Ubuntu PC, ROS 2 Humble, Unitree SDK2 at the paths below |
+
+</div>
 
 ---
 
 ## Quick start
 
+**Ubuntu 20.04 or 22.04**, a G1 or GO2W on the lab network, and the Unitree SDK stack.
+
 ```bash
-git clone https://github.com/Airuxn/unitree-robot-control-suite.git
+git clone --recurse-submodules https://github.com/Airuxn/unitree-robot-control-suite.git
 cd unitree-robot-control-suite
 chmod +x install.sh
 ./install.sh
+./scripts/verify_installation.sh
 python3 unitree_robot_control_suite.py
 ```
 
-Verify paths after install: `./scripts/verify_installation.sh`
+`install.sh` writes the SDK trees to the fixed paths the app expects. Manual steps
+(ROS 2, SDK2, MuJoCo, CycloneDDS): [docs/INSTALL.md](docs/INSTALL.md).
 
-Full manual install (ROS2, SDK2, MuJoCo, CycloneDDS): [docs/INSTALL.md](docs/INSTALL.md)
+| Optional | Command / link |
+| --- | --- |
+| Desktop launcher | `scripts/install-desktop.sh` |
+| Camera only | `python3 go2w_camera_viewer.py enp3s0` |
+| Inspire Hand CLI | `python3 -m inspire_hand.cli interactive` |
+| Existing clone without submodules | `git submodule update --init --recursive` |
 
----
+## How it fits together
 
-## Features
+```mermaid
+flowchart TB
+  UI[GTK3 main menu]
+  UI --> G1[G1 menu]
+  UI --> GO2W[GO2W-U5 menu]
+  UI --> Hand[Inspire Hand]
+  G1 --> Net[Network check]
+  G1 --> ROS[ROS 2 / SDK2]
+  G1 --> SLAM[G1 SLAM]
+  G1 --> Sim[MuJoCo]
+  GO2W --> Cam[Camera stream]
+  GO2W --> XT16[Hesai XT16 SLAM]
+  GO2W --> ROS
+  Hand --> USB[CH340 serial]
+```
 
-- G1 and GO2W robot control from a single GTK3 GUI
-- Real-time camera streaming (`go2w_camera_viewer.py`)
-- Inspire Hand control via CH340 serial (`inspire_hand/`, based on [Sentdex/inspire_hands](https://github.com/Sentdex/inspire_hands))
-- SLAM mapping and relocation with Hesai XT16 lidar (RViz configs included)
-- PCD map listing and visualization
-- MuJoCo simulation hooks
-- WiFi / Ethernet network management for robot link
+G1 and GO2W keep separate menus: different default IPs, DDS interfaces, and example
+binaries. Details: [docs/BUILDING_WITHOUT_A_COMMUNITY.md](docs/BUILDING_WITHOUT_A_COMMUNITY.md).
 
----
+## Documentation
 
-## Required SDK paths
+Full guides: **[docs/](docs/README.md)**
 
-The application expects **fixed install locations**. `install.sh` targets these paths — do not relocate without updating the app.
+| Guide | Topics |
+| --- | --- |
+| [Install](docs/INSTALL.md) | ROS 2, SDK2, MuJoCo, CycloneDDS, Inspire Hand, SLAM workflow |
+| [Lab notes](docs/BUILDING_WITHOUT_A_COMMUNITY.md) | G1 vs GO2W split, network layer, SLAM menus |
+| [Development](docs/development.md) | Layout, tests, CI, coverage scope |
+| [Security](SECURITY.md) | LAN control, API key file, reporting |
+| [Changelog](CHANGELOG.md) | Release history |
+
+## Requirements
+
+| | |
+| --- | --- |
+| **Hardware** | Unitree G1 or GO2W-U5; Ubuntu PC; Ethernet or WiFi to the robot; USB CH340 for Inspire Hand |
+| **Software** | Python 3.10+, ROS 2 Humble, GTK3, OpenCV, pcl-tools, Unitree SDK2 stack |
+
+The application expects **fixed install locations**. Do not relocate them without updating the app.
 
 | Component | Path |
-|-----------|------|
+| --- | --- |
 | Unitree SDK2 (C++) | `~/unitree_sdk2/` |
 | Unitree SDK2 Python | `~/unitree_sdk2_python/` |
-| Unitree ROS2 | `~/unitree_ros2/` |
+| Unitree ROS 2 | `~/unitree_ros2/` |
 | Unitree MuJoCo | `~/unitree_mujoco/` |
 | CycloneDDS workspace | `~/unitree_ros2/cyclonedds_ws/` |
 | Unitree G1 Autonomous | `~/unitree-g1-autonomous/` |
-| ROS2 Humble | `/opt/ros/humble/setup.bash` |
-| Inspire Hand module | `./inspire_hand/` (in repo) |
+| ROS 2 Humble | `/opt/ros/humble/setup.bash` |
+| Inspire Hand module | `./inspire_hand/` (git submodule) |
 
-Official SDKs: [unitree_sdk2](https://github.com/unitreerobotics/unitree_sdk2) · [unitree_sdk2_python](https://github.com/unitreerobotics/unitree_sdk2_python) · [unitree_ros2](https://github.com/unitreerobotics/unitree_ros2) · [unitree_mujoco](https://github.com/unitreerobotics/unitree_mujoco)
+Official SDKs: [unitree_sdk2](https://github.com/unitreerobotics/unitree_sdk2) ·
+[unitree_sdk2_python](https://github.com/unitreerobotics/unitree_sdk2_python) ·
+[unitree_ros2](https://github.com/unitreerobotics/unitree_ros2) ·
+[unitree_mujoco](https://github.com/unitreerobotics/unitree_mujoco)
 
----
+Default Ethernet interface: `enp3s0`. SSH user on the robot: `unitree`. Change lab defaults
+before any production network.
 
-## System requirements
+## Capabilities
 
-| | |
-|--|--|
-| **Hardware** | Unitree G1 or GO2W; Ubuntu PC; Ethernet or WiFi to robot; USB for Inspire Hand (CH340) |
-| **Software** | Python 3.10+, ROS2 Humble, GTK3, OpenCV, pcl-tools, full Unitree SDK2 stack |
-
-Default robot IP: `192.168.123.164` (user `unitree`). Default Ethernet interface: `enp3s0`.
-
----
-
-## Repository layout
-
-| Path | Description |
-|------|-------------|
-| `unitree_robot_control_suite.py` | Main GTK3 application |
-| `go2w_camera_viewer.py` | Standalone camera viewer |
-| `connect_inspire_hand.sh` | Inspire Hand connection helper |
-| `install.sh` | Automated SDK + dependency installer |
-| `scripts/verify_installation.sh` | Post-install path checks |
-| `inspire_hand/` | Inspire Hand Python module |
-| `docs/INSTALL.md` | Step-by-step manual installation |
-
----
-
-## Testing strategy
-
-Coverage is scoped to the pure helpers that can run in CI without GTK3, ROS2, or a physical robot. The GUI/ROS/hardware classes in `unitree_robot_control_suite.py` are marked with `# pragma: no cover`, and `codecov.yml` lists the fully untestable files (camera viewer, shell scripts, submodule code, configs, docs).
-
-The three test layers are:
-
-1. **Unit tests** (`tests/`): config load/save, robot IP selection, and network interface selection, with GTK/ROS/netifaces mocked so they run headless in CI.
-2. **Static checks** (CI): Python `py_compile` for all `.py` files, ShellCheck for shell scripts, submodule verification, and Dependabot for dependency updates.
-3. **Integration / hardware-in-the-loop / manual**: ROS2 nodes, SDK2 examples, and the GTK3 UI are exercised on the lab robot; UI screenshots are captured with `scripts/capture_screenshots.py` and `scripts/generate_doc_screenshots.py` for regression documentation.
-
-The Codecov badge reflects the first layer — the testable core helpers. The larger GUI/ROS/hardware layers are validated by the second and third layers, not by the coverage metric.
-
----
+- G1 and GO2W-U5 control from one GTK3 GUI
+- Network check and GO2W Ethernet / WiFi selection
+- Camera streaming (`go2w_camera_viewer.py`)
+- Inspire Hand serial control (`inspire_hand/`, [Sentdex/inspire_hands](https://github.com/Sentdex/inspire_hands))
+- G1 SLAM mapping and relocation; GO2W Hesai XT16 SLAM (RViz configs in the repo root)
+- PCD map listing and `pcl_viewer`
+- MuJoCo simulation launchers
+- C++ and Python SDK example menus
 
 ## Usage
 
 ```bash
-# Main GUI
 python3 unitree_robot_control_suite.py
-
-# Camera only
 python3 go2w_camera_viewer.py enp3s0
-
-# Inspire Hand CLI
 python3 -m inspire_hand.cli interactive
 ```
 
-SLAM maps save to `/home/unitree/` on the robot as `.pcd` files. See [docs/INSTALL.md](docs/INSTALL.md) for SLAM workflow and troubleshooting.
+SLAM maps save on the robot as `.pcd` files under `/home/unitree/`. Workflow and
+troubleshooting: [docs/INSTALL.md](docs/INSTALL.md).
+
+## License
+
+Licensed under **[Apache License 2.0](LICENSE)** — commercial use allowed. Redistribution
+must include [LICENSE](LICENSE) and [NOTICE](NOTICE) (copyright and **Airuxn** attribution).
+For academic work, cite via [CITATION.cff](CITATION.cff).
+
+<details>
+<summary><b>Third-party components</b></summary>
+
+Inspire Hand support uses the [Sentdex/inspire_hands](https://github.com/Sentdex/inspire_hands)
+submodule. Robot control uses Unitree SDK2, ROS 2, and the vendor MuJoCo models. Those
+projects keep their own licenses.
+
+</details>
+
+## Support
+
+Questions and bugs: [open an issue](https://github.com/Airuxn/unitree-robot-control-suite/issues).
+Install: [docs/INSTALL.md](docs/INSTALL.md).
+Security: [SECURITY.md](SECURITY.md).
+Contributing: [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
-## Security
+<div align="center">
 
-Local desktop control for robots on your LAN. Default robot SSH credentials are for lab use — change them on production deployments. Never commit API keys or custom network configs.
+⭐ **If this project has been useful, please star the repo.**
 
-See [SECURITY.md](SECURITY.md) for data handling and reporting.
+[![Star on GitHub](https://img.shields.io/github/stars/Airuxn/unitree-robot-control-suite?style=social&label=Star)](https://github.com/Airuxn/unitree-robot-control-suite)
 
----
-
-## What makes this different
-
-This suite was built when the Unitree G1 was new and community documentation was scarce. The goal was a single desktop UI that wires together SDK2, ROS2, SLAM, MuJoCo simulation, and the Inspire Hand — without waiting for upstream examples to exist.
-
-Lessons learned along the way:
-
-- **Robot control UIs are mostly glue.** The value is in reliable command builders, path assumptions, and network fallback logic — not in novel algorithms.
-- **Hardware projects need layered testing.** Pure helpers get unit tests, shell and Python syntax get static checks, and anything that touches motion or video gets manual on-robot validation.
-- **Fixed install paths are a feature.** Locking SDK locations (`~/unitree_sdk2/`, `~/unitree_ros2/`, etc.) makes the app reproducible across lab machines and reduces "works on my laptop" surprises.
-
----
-
-## 🤝 Contributing
-
-1. Fork the repository
-2. Create a feature branch: `git checkout -b feature-name`
-3. Commit changes: `git commit -am 'Add feature'`
-4. Push to branch: `git push origin feature-name`
-5. Submit a Pull Request
-
----
-
-## 📄 License
-
-Licensed under the **[Apache License, Version 2.0](LICENSE)**. Commercial use and forks are
-allowed. Redistributions must include [LICENSE](LICENSE) and [NOTICE](NOTICE) (copyright and
-**Airuxn** attribution). Link to this repository in docs or credits; see [CITATION.cff](CITATION.cff)
-for academic citation.
-
----
-
-## 🙏 Acknowledgments
-
-- [Sentdex/inspire_hands](https://github.com/Sentdex/inspire_hands) — Inspire Hand Python library
-- [Unitree Robotics](https://www.unitree.com/) — SDK and robot platforms
-- [ROS 2](https://www.ros.org/) — robotics middleware
-
----
-
-## 📞 Support
-
-For support and questions:
-
-- Create an issue on [GitHub](https://github.com/Airuxn/unitree-robot-control-suite/issues)
-- Install & troubleshooting: [docs/INSTALL.md](docs/INSTALL.md)
-- Security: see [SECURITY.md](SECURITY.md)
-
----
-
-**⭐ If this project helped you, please give it a star!**
+</div>

@@ -193,9 +193,9 @@ unitree_sdk2/build/
 unitree_sdk2_python/build/
 
 # CycloneDDS build files
-cyclonedx_ws/build/
-cyclonedx_ws/install/
-cyclonedx_ws/log/
+cyclonedds_ws/build/
+cyclonedds_ws/install/
+cyclonedds_ws/log/
 
 # MuJoCo files (if included)
 *.mjb
@@ -206,6 +206,7 @@ cyclonedx_ws/log/
 *.mp4
 *.mov
 *.mkv
+!docs/images/*.mp4
 
 # Image captures
 screenshots/
@@ -218,6 +219,9 @@ captures/
 !icons/*.png
 !docs/images/*.png
 !.github/social-preview.png
+
+# README demo
+!docs/images/*.webp
 
 # Serial port logs
 serial_*.log
